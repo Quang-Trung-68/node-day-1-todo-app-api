@@ -26,7 +26,9 @@ const server = http.createServer((req, res) => {
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
   };
 
-  if (validOrigin) headers["Access-Control-Allow-Origin"] = validOrigin;
+  if (validOrigin)
+    headers["Access-Control-Allow-Origin"] =
+      process.env.CLIENT_URL || validOrigin;
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, headers);
@@ -213,4 +215,8 @@ const server = http.createServer((req, res) => {
   );
 });
 
-server.listen(3000);
+const port = process.env.PORT || 3000;
+
+server.listen(port, () => {
+  console.log(`Server listening on port ${port}`);
+});
